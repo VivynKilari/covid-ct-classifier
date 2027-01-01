@@ -151,6 +151,33 @@ for name, idx in ckpt["class_to_idx"].items():
     print(f"{name}: {probs[idx]:.1%}")
 ```
 
+## Picture series
+
+This fork adds 10 pictures that show the trained model's results. The model, notebook and weights are the original work of [chrispathway](https://github.com/chrispathway/covid-ct-classifier). Nothing was retrained.
+
+<p>
+  <img src="assets/linkedin/05_cover.png" alt="Cover: 99.76% accuracy on held-out slices" width="24%">
+  <img src="assets/linkedin/08_dataset.png" alt="The dataset: 19,685 CT slices in 3 classes" width="24%">
+  <img src="assets/linkedin/01_training.png" alt="Validation accuracy and loss over 25 epochs" width="24%">
+  <img src="assets/linkedin/02_test_results.png" alt="Confusion matrix: 2,949 of 2,956 held-out slices correct" width="24%">
+</p>
+<p>
+  <img src="assets/linkedin/06_per_class.png" alt="Results for each class" width="24%">
+  <img src="assets/linkedin/03_predictions.png" alt="Predictions on 9 random test slices" width="24%">
+  <img src="assets/linkedin/04_heatmaps.png" alt="Grad-CAM heatmaps on 6 random test slices" width="24%">
+  <img src="assets/linkedin/07_mistakes.png" alt="All 7 mistakes" width="24%">
+</p>
+<p>
+  <img src="assets/linkedin/09_confidence.png" alt="How confident the model was" width="24%">
+  <img src="assets/linkedin/10_limitation.png" alt="Test slices next to their closest training slices" width="24%">
+</p>
+
+Every number comes from one run of the saved model on the original test split (2,956 slices), stored in [`predictions.csv`](assets/linkedin/predictions.csv). To draw the pictures again:
+
+```bash
+python make_pictures.py --data "CT Scans"
+```
+
 ## Repository structure
 
 ```
@@ -160,6 +187,7 @@ for name, idx in ckpt["class_to_idx"].items():
 ├── outputs/checkpoints/
 │   └── mobilenet_v3_large.pth               Trained model (17 MB)
 ├── assets/                                  Images used in this README
+├── make_pictures.py                         Draws the pictures in assets/linkedin/
 ├── requirements.txt
 └── README.md
 ```
